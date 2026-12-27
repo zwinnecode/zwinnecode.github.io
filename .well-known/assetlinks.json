@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zachwinne.spades",
+      "sha256_cert_fingerprints": [
+        "B1:0C:02:64:0E:54:75:23:D5:1B:E2:18:E8:69:F2:72:AB:4C:84:C1:B7:12:31:AD:86:5F:7D:75:45:C0:84:50"
+      ]
+    }
+  }
+]
