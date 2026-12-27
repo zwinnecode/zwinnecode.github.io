@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join my Spades game</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Join my Spades game">
+<meta property="og:description" content="Tap to open the room in Spades.">
+<meta property="og:image" content="https://zwinnecode.github.io/spades/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 24px;
+    display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center;
+    background: #7a1f3d; color: #fff1f4; font: 17px/1.4 -apple-system, system-ui, sans-serif; }
+  img { width: 112px; height: 112px; }
+  h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+  p { margin: 0; max-width: 22em; }
+  a { display: block; padding: 16px 32px; border-radius: 16px; background: #ffc94a; color: #241028;
+    font-weight: 700; font-size: 19px; text-decoration: none; }
+  #code { font-size: 40px; font-weight: 800; letter-spacing: 6px; margin-right: -6px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <img src="icon.png" alt="">
+  <h1 id="title">Spades</h1>
+  <div id="invite" hidden>
+    <p>Room code</p>
+    <p id="code"></p>
+  </div>
+  <a id="open" href="com.zachwinne.spades://join" hidden>Open in Spades</a>
+  <p id="help">A card game for four.</p>
+  <script>
+    const room = (new URLSearchParams(location.search).get("room") || "").trim().toUpperCase();
+    if (/^[A-Z]{5}$/.test(room)) {
+      document.getElementById("title").textContent = "You’re invited to play Spades";
+      document.getElementById("code").textContent = room;
+      document.getElementById("open").href = "com.zachwinne.spades://join?room=" + room;
+      document.getElementById("invite").hidden = document.getElementById("open").hidden = false;
+      document.getElementById("help").textContent =
+        "Don’t have the app yet? Ask whoever invited you to add you, then tap the link again.";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["JV723D9FCV.com.zachwinne.spades"],
+        "components": [{ "/": "/spades/*", "?": { "room": "?*" } }]
+      }
+    ]
+  }
+}
